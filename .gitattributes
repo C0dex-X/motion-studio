@@ -3,3 +3,6 @@
 *.mjs text eol=lf
 *.ps1 text eol=crlf
 *.woff2 binary
+# fonts and their licence/CSS files are checksum-verified: keep their exact bytes on every OS
+engines/hyperframes/fonts/** -text
+studio.lock.json -text
