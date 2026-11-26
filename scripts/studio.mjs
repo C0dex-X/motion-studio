@@ -23,7 +23,7 @@ const IS_MAC = process.platform === 'darwin';
 
 // ---------- helpers ----------
 const log = (...a) => console.log(...a);
-const die = (msg) => { console.error(`\n✖ ${msg}`); process.exit(1); };
+const die = (msg) => { console.log(`\n✖ ${msg}`); process.exit(1); };
 const rel = (p) => path.relative(ROOT, p) || '.';
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
@@ -82,6 +82,33 @@ function extract(archive, destDir) {
   die(`Could not extract ${archive}`);
 }
 
+function extractMembers(archive, destDir, top, members) {
+  fs.mkdirSync(destDir, { recursive: true });
+  const tarArgs = ['-xf', archive, '-C', destDir, ...members.map((m) => `${top}/${m}`)];
+  if (run('tar', tarArgs).ok && fs.existsSync(path.join(destDir, top))) return;
+  if (IS_WIN) { // .NET zip reader: extracts only the wanted entries, no symlink or long-path surprises
+    const ps = path.join(path.dirname(archive), 'extract.ps1');
+    const list = members.map((m) => `'${top}/${m}'`).join(',');
+    fs.writeFileSync(ps, [
+      'Add-Type -AssemblyName System.IO.Compression.FileSystem',
+      `$z = [IO.Compression.ZipFile]::OpenRead('${archive.replace(/'/g, "''")}')`,
+      `$want = @(${list})`,
+      'foreach ($e in $z.Entries) { foreach ($p in $want) {',
+      '  if ($e.FullName -eq $p -or $e.FullName.StartsWith($p + "/")) {',
+      `    $t = Join-Path '${destDir.replace(/'/g, "''")}' $e.FullName`,
+      '    if ($e.FullName.EndsWith("/")) { New-Item -ItemType Directory -Force -Path $t | Out-Null }',
+      '    else { New-Item -ItemType Directory -Force -Path (Split-Path $t) | Out-Null; [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $t, $true) }',
+      '  } } }',
+      '$z.Dispose()',
+    ].join('\r\n'));
+    const r = run('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ps]);
+    if (r.ok && fs.existsSync(path.join(destDir, top))) return;
+    die(`Could not extract ${archive}\n${r.out}`);
+  }
+  if (run('unzip', ['-q', archive, ...members.flatMap((m) => [`${top}/${m}`, `${top}/${m}/*`]), '-d', destDir]).ok || fs.existsSync(path.join(destDir, top))) return;
+  die(`Could not extract ${archive}`);
+}
+
 function copyDir(src, dst) { fs.cpSync(src, dst, { recursive: true }); }
 function tmpDir(tag) { return fs.mkdtempSync(path.join(os.tmpdir(), `motion-studio-${tag}-`)); }
 
@@ -97,11 +124,21 @@ function fetchSkills() {
     const t = tmpDir(name); const zip = path.join(t, `${name}.zip`);
     log(`  ↓ ${name} @ ${s.tag || s.commit.slice(0, 7)} …`);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
+    // Only the files the agent plugins need (the full repos contain symlinks and test data that break on Windows).
+    let srcRoot = null;
     if (download(s.zip, zip, true)) {
-      extract(zip, path.join(t, 'x'));
-      const top = fs.readdirSync(path.join(t, 'x')).find((d) => fs.statSync(path.join(t, 'x', d)).isDirectory());
-      copyDir(path.join(t, 'x', top), dest);
-    } else if (!gitCheckout(s.repo, s.commit, dest)) die(`Could not download ${name} (zip or git). Check your internet connection, proxy or VPN, then run again.`);
+      const repoName = s.repo.split('/').pop().replace(/\.git$/, '');
+      const top = `${repoName}-${s.commit}`;
+      extractMembers(zip, path.join(t, 'x'), top, s.include);
+      srcRoot = path.join(t, 'x', top);
+    } else if (gitCheckout(s.repo, s.commit, path.join(t, 'g'))) srcRoot = path.join(t, 'g');
+    else die(`Could not download ${name} (zip or git). Check your internet connection, proxy or VPN, then run again.`);
+    fs.mkdirSync(dest, { recursive: true });
+    for (const inc of s.include) {
+      const from = path.join(srcRoot, inc);
+      if (!fs.existsSync(from)) die(`${name}: expected ${inc} in the download but it isn't there.`);
+      fs.cpSync(from, path.join(dest, inc), { recursive: true, dereference: true });
+    }
     fs.writeFileSync(stamp, s.commit + '\n');
     fs.rmSync(t, { recursive: true, force: true });
     log(`  ✓ ${name} skills pinned to ${s.commit.slice(0, 7)}`);

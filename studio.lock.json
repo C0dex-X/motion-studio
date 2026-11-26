@@ -37,13 +37,29 @@
       "commit": "7ad2be96ea1cdf6c1c5d3da7f3be20584c3a9f25",
       "tag": "v0.9.23",
       "dir": "engines/hyperframes/source",
-      "repo": "https://github.com/heygen-com/hyperframes.git"
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "include": [
+        ".claude-plugin",
+        ".codex-plugin",
+        "plugin.json",
+        "skills",
+        "skills-manifest.json",
+        "LICENSE",
+        "README.md"
+      ]
     },
     "gsap-skills": {
       "zip": "https://codeload.github.com/greensock/gsap-skills/zip/aed9cfd3277740755f6bfc1155c7aa645403b760",
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "dir": "engines/gsap-skills",
-      "repo": "https://github.com/greensock/gsap-skills.git"
+      "repo": "https://github.com/greensock/gsap-skills.git",
+      "include": [
+        ".claude-plugin",
+        "skills",
+        "LICENSE",
+        "README.md",
+        "AGENTS.md"
+      ]
     }
   },
   "vendor": {
