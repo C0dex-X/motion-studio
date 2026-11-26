@@ -1,0 +1,26 @@
+{
+  "name": "motion-studio-remotion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remotion engine for MOTION-STUDIO (React video, data-driven templates, R3F 3D). Independent of HyperFrames.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:test": "remotion render src/index.ts StudioTest3D ../../exports/previews/remotion-test.mp4",
+    "compositions": "remotion compositions src/index.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.541",
+    "@remotion/three": "4.0.541",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.541",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,39 @@
+# Proves on clean Windows and macOS machines that the installer produces an identical, working studio.
+# Runs the CORE module (no agent, no Blender GUI) and the test renders. Trigger: every push/PR and by hand.
+name: verify-install
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: FFmpeg (Windows runner)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: Install studio (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./install/windows.ps1 -Modules core -Agent none -Yes
+      - name: Install studio (macOS)
+        if: runner.os == 'macOS'
+        run: bash install/macos.sh --modules core --agent none --yes
+      - name: Doctor must pass
+        run: node scripts/studio.mjs doctor --render
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setup-report-${{ matrix.os }}
+          path: |
+            documentation/SETUP-REPORT.md
+            exports/previews/*.mp4

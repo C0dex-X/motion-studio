@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(hyperframes check:*)",
+      "Bash(hyperframes lint:*)",
+      "Bash(hyperframes snapshot:*)",
+      "Bash(hyperframes render:*)",
+      "Bash(hyperframes inspect:*)",
+      "Bash(hyperframes info:*)",
+      "Bash(hyperframes compositions:*)",
+      "Bash(hyperframes timeline:*)",
+      "Bash(hyperframes docs:*)",
+      "Bash(hyperframes catalog:*)",
+      "Bash(hyperframes preview:*)",
+      "Bash(hyperframes doctor:*)",
+      "Bash(ffprobe:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(npx remotion render:*)",
+      "Bash(npx remotion still:*)",
+      "Bash(npx remotion compositions:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

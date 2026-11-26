@@ -1,0 +1,169 @@
+{
+  "studio": "2.0.0",
+  "_comment": "Single source of truth for versions. Exact pins for everything that changes the look of a render; tested ranges for general tools. scripts/studio.mjs reads this file.",
+  "tools": {
+    "node": {
+      "range": ">=22.0.0 <27.0.0",
+      "tested": "24.15.0"
+    },
+    "ffmpeg": {
+      "minMajor": 7,
+      "tested": "8.1.1"
+    },
+    "uv": {
+      "minVersion": "0.5.0"
+    },
+    "python": {
+      "blenderMcp": "3.11"
+    },
+    "blender": {
+      "series": "5.2",
+      "channel": "LTS",
+      "why": "Higgsfield add-on needs 5.1+; 5.2 is the current LTS (2-year support)"
+    }
+  },
+  "npmConfig": {
+    "maxsockets": "2",
+    "fetch-retries": "5",
+    "fetch-retry-mintimeout": "20000",
+    "fetch-retry-maxtimeout": "120000"
+  },
+  "hyperframes": {
+    "cli": "0.9.23"
+  },
+  "skills": {
+    "hyperframes": {
+      "zip": "https://codeload.github.com/heygen-com/hyperframes/zip/7ad2be96ea1cdf6c1c5d3da7f3be20584c3a9f25",
+      "commit": "7ad2be96ea1cdf6c1c5d3da7f3be20584c3a9f25",
+      "tag": "v0.9.23",
+      "dir": "engines/hyperframes/source",
+      "repo": "https://github.com/heygen-com/hyperframes.git"
+    },
+    "gsap-skills": {
+      "zip": "https://codeload.github.com/greensock/gsap-skills/zip/aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "dir": "engines/gsap-skills",
+      "repo": "https://github.com/greensock/gsap-skills.git"
+    }
+  },
+  "vendor": {
+    "dir": "engines/hyperframes/vendor",
+    "files": [
+      {
+        "pkg": "gsap@3.15.1",
+        "from": "dist/gsap.min.js",
+        "to": "gsap.min.js",
+        "sha256": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+      },
+      {
+        "pkg": "gsap@3.15.1",
+        "from": "dist/CustomEase.min.js",
+        "to": "CustomEase.min.js",
+        "sha256": "2cf6fd7afab6c4b24b32d233430026c74748dc9af7f0f56b1959cd8a03598028"
+      },
+      {
+        "pkg": "gsap@3.15.1",
+        "from": "dist/DrawSVGPlugin.min.js",
+        "to": "DrawSVGPlugin.min.js",
+        "sha256": "e950c5fb54281dcc8b17212b6e5d2b1dc225c1f7e214192a804ca83a8a8ef2e6"
+      },
+      {
+        "pkg": "gsap@3.15.1",
+        "from": "dist/MorphSVGPlugin.min.js",
+        "to": "MorphSVGPlugin.min.js",
+        "sha256": "94274c58a52c17643cedcd08144e3d8dc5b05dde975c39abf7069f9ee5884fe3"
+      },
+      {
+        "pkg": "gsap@3.15.1",
+        "from": "dist/MotionPathPlugin.min.js",
+        "to": "MotionPathPlugin.min.js",
+        "sha256": "695284c76e8a558f37ffd45a98ea790ccc6769d636e53a86406e457b248108d4"
+      },
+      {
+        "pkg": "gsap@3.15.1",
+        "from": "dist/ScrambleTextPlugin.min.js",
+        "to": "ScrambleTextPlugin.min.js",
+        "sha256": "bcc1f7000d31e460f777914977ac3c78d496c680ba188db1116c546527e1c695"
+      },
+      {
+        "pkg": "gsap@3.15.1",
+        "from": "dist/SplitText.min.js",
+        "to": "SplitText.min.js",
+        "sha256": "7b299a6b26b36fd5ce1c0712f31d6d25f98f9a9860778c2d3a78ce8f880f2edf"
+      },
+      {
+        "pkg": "three@0.187.0",
+        "from": "build/three.module.js",
+        "to": "three.module.js",
+        "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+      },
+      {
+        "pkg": "three@0.187.0",
+        "from": "build/three.core.js",
+        "to": "three.core.js",
+        "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+      },
+      {
+        "pkg": "three@0.187.0",
+        "from": "LICENSE",
+        "to": "THREE-LICENSE.txt",
+        "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      },
+      {
+        "pkg": "three@0.187.0",
+        "from": "examples/jsm/environments/RoomEnvironment.js",
+        "to": "addons/environments/RoomEnvironment.js",
+        "sha256": "55f466192cc84298755a424c5e040345006b2ee1455589b3b54126c2ea4123f4"
+      },
+      {
+        "pkg": "three@0.187.0",
+        "from": "examples/jsm/geometries/RoundedBoxGeometry.js",
+        "to": "addons/geometries/RoundedBoxGeometry.js",
+        "sha256": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3"
+      }
+    ]
+  },
+  "fonts": {
+    "dir": "engines/hyperframes/fonts",
+    "sha256": {
+      "Archivo-Variable.woff2": "8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967",
+      "CormorantGaramond-500-Italic.woff2": "4fb55a7a6d564d428061fe12c82c896264bcc8b7f0b52840bf88e0db5b91256f",
+      "CormorantGaramond-500.woff2": "8197bf53615ddc8c423f444c7f0eec63b7fa0ba093fcfbec60dfdd28429b0fc8",
+      "Inter-Variable.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "JetBrainsMono-Variable.woff2": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+      "LICENSE-archivo.txt": "c3c8402eec0e31dc9a76851235b1c02a0bb821488b2db8e35bcc2ab60ca8fc2b",
+      "LICENSE-cormorant-garamond.txt": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+      "LICENSE-inter.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "LICENSE-jetbrains-mono.txt": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "LICENSE-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
+      "SpaceGrotesk-Variable.woff2": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+      "fonts.css": "bbf315df5d2a210a47648b10fd26261fe2b0c63a260c73cb330803733d739efe"
+    }
+  },
+  "remotion": {
+    "dir": "engines/remotion",
+    "version": "4.0.541",
+    "install": "npm ci"
+  },
+  "blenderMcp": {
+    "package": "mcp-for-blender",
+    "version": "2.3.1"
+  },
+  "mcp": {
+    "blender": {
+      "module": "3d"
+    },
+    "higgsfield": {
+      "module": "higgsfield",
+      "url": "https://mcp.higgsfield.ai/mcp"
+    },
+    "higgsfield-bridge": {
+      "module": "higgsfield",
+      "url": "https://bridge.higgsfield.ai/mcp"
+    },
+    "artlist": {
+      "module": "artlist",
+      "url": "https://mcp.artlist.io/mcp"
+    }
+  }
+}

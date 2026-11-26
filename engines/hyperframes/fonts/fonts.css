@@ -1,0 +1,7 @@
+/* MOTION-STUDIO font kit — all SIL Open Font License 1.1 (see LICENSE-*.txt). Local files: renders never depend on a font CDN. */
+@font-face { font-family: "Inter"; src: url("Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Archivo"; src: url("Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url("SpaceGrotesk-Variable.woff2") format("woff2"); font-weight: 300 700; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-Variable.woff2") format("woff2"); font-weight: 100 800; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url("CormorantGaramond-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url("CormorantGaramond-500-Italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: block; }
