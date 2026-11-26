@@ -22,8 +22,12 @@ function Say($m, $c = "Gray") { Write-Host $m -ForegroundColor $c }
 function Step($m) { Write-Host ""; Write-Host "▶ $m" -ForegroundColor Cyan }
 function Has($cmd) { return [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
 function RefreshPath {
-  # keep this session's PATH (e.g. tools added by a CI runner) and add anything newly installed
-  $env:Path = $env:Path + ";" + [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+  # keep this session's PATH (e.g. tools added by a CI runner), add anything newly installed,
+  # and drop duplicates so PATH never grows past what cmd.exe can handle
+  $all = ($env:Path + ";" + [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")) -split ";"
+  $seen = @{}; $keep = New-Object System.Collections.Generic.List[string]
+  foreach ($p in $all) { $k = $p.Trim().TrimEnd("\").ToLower(); if ($k -and -not $seen.ContainsKey($k)) { $seen[$k] = $true; $keep.Add($p.Trim()) } }
+  $env:Path = $keep -join ";"
 }
 function Confirm($q) {
   if ($Yes) { return $true }
