@@ -51,7 +51,8 @@ if ($Modules -eq "") {
   Say "  3d          Blender 5.2 LTS + Blender MCP (free)"
   Say "  higgsfield  Higgsfield AI: Blender add-on + MCP (paid plan with credits)"
   Say "  artlist     Artlist AI: MCP (paid plan with AI credits, optional)"
-  if ($Yes) { $Modules = "core" } else { $Modules = Read-Host "Type them separated by commas (e.g. 3d,higgsfield), or press Enter for CORE only" }
+  Say "  research    Research helper: Firecrawl Cloud (free plan, browser sign-in)"
+  if ($Yes) { $Modules = "core" } else { $Modules = Read-Host "Type them separated by commas (e.g. 3d,higgsfield,research), or press Enter for CORE only" }
 }
 $mods = @("core") + (($Modules -split ",") | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ -ne "" -and $_ -ne "core" })
 $want3d = $mods -contains "3d"
@@ -130,9 +131,9 @@ $i = 1
 Say "  $i. Sign in to HyperFrames (free music, SFX, voice):  hyperframes auth login" "White"; $i++
 if ($want3d) { Say "  $i. Open Blender → Edit → Preferences → Add-ons → enable 'MCP for Blender'. In the 3D view press N → MCP for Blender → Start MCP Server." "White"; $i++ }
 if ($mods -contains "higgsfield") { Say "  $i. Download the Higgsfield add-on from https://higgsfield.ai/plugins/blender (keep it zipped), drag it onto Blender and sign in." "White"; $i++ }
-if ((($mods -contains "higgsfield") -or ($mods -contains "artlist")) -and $Agent -ne "none") {
+if ((($mods -contains "higgsfield") -or ($mods -contains "artlist") -or ($mods -contains "research")) -and $Agent -ne "none") {
   if ($Agent -ne "codex") { Say "  $i. Start Claude Code here (claude), approve the project MCP servers, then type /mcp and Authenticate each AI service." "White" }
-  else { Say "  $i. Run codex mcp login for each AI service (higgsfield, higgsfield-bridge, artlist)." "White" }
+  else { Say "  $i. Run codex mcp login for each AI service (higgsfield, higgsfield-bridge, artlist, firecrawl)." "White" }
   $i++
 }
 Say "  $i. Start a new agent session in this folder and say: 'Check the studio is ready.'" "White"

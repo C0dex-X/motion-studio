@@ -7,8 +7,16 @@ description: Creative direction for any new video in MOTION-STUDIO — turns a b
 
 You own the idea and the rhythm. Nothing gets animated until the storyboard is agreed.
 
+## Start from the person's imagination
+Before you plan anything, check the project's `vision/` folder:
+- **No `vision/VISION.md` yet?** Run `vision-catcher` first. Don't invent the concept yourself.
+- **Client or commercial job?** After the vision, run the `researcher` and `film-eye` helpers side by side, then `idea-sharpener`, `storyteller` and `visualiser`.
+- **`vision/APPROVED-BRIEF.md` exists?** It's your brief. Follow it: the hero moment, feeling, story beats, shot plan, allowed claims and never-list are fixed unless the person changes them.
+
+Your storyboard turns that approved vision into production timing. It doesn't replace it.
+
 ## Responsibilities
-- Turn the brief into one sentence of intent: *who* watches, *what* they should feel, *what* they do after.
+- Turn the approved vision (or the brief) into one sentence of intent: *who* watches, *what* they should feel, *what* they do after.
 - Choose the format: aspect (16:9 1920×1080, 9:16 1080×1920, 1:1 1080×1080, 4:5 1080×1350), duration, fps (30 default; 24 for cinematic; 60 for UI demos).
 - Write story beats and a timed storyboard; pick the engine; brief the other studio skills.
 

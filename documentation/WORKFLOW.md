@@ -1,5 +1,17 @@
 # Production workflow
 
+## Every creative project starts here (imagination first)
+| Step | Role | Output |
+|---|---|---|
+| 1. Catch the idea | `vision-catcher` | `vision/VISION.md`, mood board |
+| 2. Study and research, side by side | `film-eye` + `researcher` | `vision/SHOTS.md`, `vision/FILM-NOTES.md`, `research/RESEARCH.md` |
+| 3. Sharpen | `idea-sharpener` | `vision/DIRECTIONS.md` → **you choose** → `vision/APPROVED-BRIEF.md` |
+| 4. Story | `storyteller` | `vision/STORY.md` |
+| 5. See it first | `visualiser` | `vision/frames/`, rough animatic → **you approve** |
+| 6. Build | `motion-director` + the production team | the finished video |
+
+Personal pieces can skip step 2's research. Start a project with research folders: `node scripts/studio.mjs new <name> --category <cat> --research`.
+
 | Stage | Owner skill | Output | Tool |
 |---|---|---|---|
 | 1 Creative brief | motion-director | intent, audience, format, length | conversation |

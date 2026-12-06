@@ -3,7 +3,7 @@
 # Downloads the pinned release into Desktop\MOTION-STUDIO and starts the installer. Never overwrites an existing studio.
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$Owner = "C0dex-X"; $Repo = "motion-studio"; $Version = "v2.0.0"
+$Owner = "C0dex-X"; $Repo = "motion-studio"; $Version = "v2.1.0"
 $Desk = [Environment]::GetFolderPath("Desktop")   # also correct when OneDrive moved the Desktop
 $Dest = Join-Path $Desk "MOTION-STUDIO"
 if (Test-Path $Dest) {

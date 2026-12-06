@@ -10,7 +10,7 @@
 
 ## Step 1 · Ask once
 Ask the person in one message:
-- **Modules:** `3d` (Blender 5.2 LTS + Blender MCP, free) · `higgsfield` (paid plan with credits) · `artlist` (optional, paid). CORE is always included.
+- **Modules:** `3d` (Blender 5.2 LTS + Blender MCP, free) · `higgsfield` (paid plan with credits) · `research` (Firecrawl Cloud, free plan, browser sign-in; recommended for client work) · `artlist` (optional, paid). CORE is always included, and so are the six creative roles.
 - **Agent:** `claude`, `codex` or `both`.
 
 Give an honest recommendation: 3D wants 16 GB+ RAM and a dedicated GPU, but heavy renders can run on another PC (`documentation/RENDER-ON-ANOTHER-PC.md`).
@@ -56,6 +56,7 @@ The installer prints them at the end. For each one: tell the person exactly what
   1. Ask the `higgsfield` MCP for the **credit balance** and the recent generations list.
   2. Read what `higgsfield-bridge` sees in the open scene.
   Don't generate anything.
+- **research:** ask the `firecrawl` connector to read one public page (for example the brand's homepage) and confirm it returns text. That's 1 credit.
 - **artlist:** search the music catalog (for example "dark cinematic trailer") and list the voices. Don't generate anything.
 
 ## Step 5 · Finish

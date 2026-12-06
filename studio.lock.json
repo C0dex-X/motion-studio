@@ -1,5 +1,5 @@
 {
-  "studio": "2.0.0",
+  "studio": "2.1.0",
   "_comment": "Single source of truth for versions. Exact pins for everything that changes the look of a render; tested ranges for general tools. scripts/studio.mjs reads this file.",
   "tools": {
     "node": {
@@ -180,6 +180,10 @@
     "artlist": {
       "module": "artlist",
       "url": "https://mcp.artlist.io/mcp"
+    },
+    "firecrawl": {
+      "module": "research",
+      "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
     }
   }
 }

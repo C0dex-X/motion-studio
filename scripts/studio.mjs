@@ -2,10 +2,10 @@
 // MOTION-STUDIO toolkit: one implementation for Windows and macOS.
 // Usage:
 //   node scripts/studio.mjs fetch                     pinned skills + vendor libraries (sha256-verified)
-//   node scripts/studio.mjs configure --modules core,3d,higgsfield[,artlist] --agent claude|codex|both|none
+//   node scripts/studio.mjs configure --modules core,3d,higgsfield,research[,artlist] --agent claude|codex|both|none
 //   node scripts/studio.mjs doctor [--render]         verify this PC against studio.lock.json, write the report
-//   node scripts/studio.mjs new <name> [--category social-media] [--resolution portrait]
-//   node scripts/studio.mjs new3d <name> [--with-comp] [--resolution landscape]
+//   node scripts/studio.mjs new <name> [--category social-media] [--resolution portrait] [--research]
+//   node scripts/studio.mjs new3d <name> [--with-comp] [--resolution landscape] [--research]
 // Only Node built-ins plus the system's curl and tar (shipped with Windows 10+ and macOS).
 
 import fs from 'node:fs';
@@ -197,7 +197,7 @@ function cmdConfigure(a) {
   if (!modules.includes('core')) modules.unshift('core');
   const agent = a.agent || 'claude';
   if (!['claude', 'codex', 'both', 'none'].includes(agent)) die('--agent must be claude, codex, both or none');
-  const known = ['core', '3d', 'higgsfield', 'artlist'];
+  const known = ['core', '3d', 'higgsfield', 'artlist', 'research'];
   const bad = modules.filter((m) => !known.includes(m)); if (bad.length) die(`Unknown module(s): ${bad.join(', ')}. Use: ${known.join(', ')}`);
   if (modules.includes('higgsfield') && !modules.includes('3d')) log('  ! higgsfield without 3d: the MCP works, but the Blender add-on/Bridge needs the 3d module.');
   log(`▶ Configuring modules [${modules.join(', ')}] for agent: ${agent}`);
@@ -276,7 +276,10 @@ function cmdDoctor(a) {
   const rv = fs.existsSync(rp) ? JSON.parse(fs.readFileSync(rp, 'utf8')).version : null;
   add('core', 'Remotion engine', rv === LOCK.remotion.version ? 'PASS' : 'FAIL', rv ? rv : 'not installed; run npm ci in engines/remotion');
   const studioSkills = ['.claude/skills', '.agents/skills'].map((d) => fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).length : 0);
-  add('core', 'Studio skills (.claude / .agents)', studioSkills[0] >= 10 ? 'PASS' : 'FAIL', `${studioSkills[0]} / ${studioSkills[1]}`);
+  add('core', 'Studio skills (.claude / .agents)', studioSkills[0] >= 16 && studioSkills[1] >= 16 ? 'PASS' : 'FAIL', `${studioSkills[0]} / ${studioSkills[1]}`);
+  const helpers = ['researcher.md', 'film-eye.md'].filter((f) => fs.existsSync(path.join(ROOT, '.claude', 'agents', f)));
+  add('core', 'Creative helpers (.claude/agents)', helpers.length === 2 ? 'PASS' : 'FAIL', helpers.join(', ') || 'missing');
+  add('core', 'Creative templates', ['VISION.md', 'RESEARCH.md', 'SOURCES.md', 'CLIENT-QUESTIONS.md', 'DIRECTIONS.md', 'STORY.md'].every((f) => fs.existsSync(path.join(ROOT, 'templates', 'creative', f))) ? 'PASS' : 'FAIL', 'templates/creative');
   if (cfg.agent === 'claude' || cfg.agent === 'both') {
     if (has('claude')) { const pl = run('claude', ['plugin', 'list']).out; const okp = ['hyperframes@hyperframes', 'gsap-skills@gsap-skills'].every((p) => pl.includes(p)); add('core', 'Claude Code plugins', okp ? 'PASS' : 'FAIL', okp ? 'hyperframes, gsap-skills' : 'run: node scripts/studio.mjs configure …'); }
     else add('core', 'Claude Code', 'FAIL', 'not found on PATH');
@@ -293,7 +296,7 @@ function cmdDoctor(a) {
   }
   for (const [name, m] of Object.entries(LOCK.mcp)) if (m.url && mods.includes(m.module)) {
     const mcpCfg = [path.join(ROOT, '.mcp.json'), path.join(ROOT, '.codex', 'config.toml')].filter(fs.existsSync).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-    add(m.module, `MCP ${name}`, mcpCfg.includes(m.url) ? 'PASS' : 'FAIL', `${m.url} (sign-in is manual: /mcp in Claude Code, or codex mcp login ${name})`);
+    add(m.module, `MCP ${name}`, mcpCfg.includes(m.url) ? 'PASS' : 'FAIL', `${m.url} (sign-in is manual: /mcp in Claude Code, or codex mcp login ${name}; Firecrawl: free plan, sign in through the browser)`);
   }
   if (mods.includes('higgsfield')) add('higgsfield', 'Higgsfield Blender add-on', 'MANUAL', 'higgsfield.ai/plugins/blender: drag the zip (keep it zipped) onto Blender and sign in');
 
@@ -337,6 +340,18 @@ function cmdDoctor(a) {
 const CATS = ['advertisements', 'product-commercials', 'logo-animations', 'explainers', 'typography', '3d-motion', 'social-media', 'experimental'];
 const RES = ['landscape', 'portrait', 'square', 'landscape-4k', 'portrait-4k', 'square-4k'];
 
+// Creative layer: vision/ (every project) and research/ (--research). Templates live in templates/creative.
+function makeCreativeFolders(dest, withResearch) {
+  const tpl = path.join(ROOT, 'templates', 'creative');
+  const put = (from, to) => { const f = path.join(tpl, from); const t = path.join(dest, to); if (fs.existsSync(f) && !fs.existsSync(t)) fs.copyFileSync(f, t); };
+  for (const d of ['vision', 'vision/refs', 'vision/frames']) fs.mkdirSync(path.join(dest, d), { recursive: true });
+  put('VISION.md', 'vision/VISION.md');
+  if (withResearch) {
+    for (const d of ['research', 'research/pages']) fs.mkdirSync(path.join(dest, d), { recursive: true });
+    put('RESEARCH.md', 'research/RESEARCH.md'); put('SOURCES.md', 'research/SOURCES.md'); put('CLIENT-QUESTIONS.md', 'research/CLIENT-QUESTIONS.md');
+  }
+}
+
 function cmdNew(a) {
   const name = a._[1]; const cat = a.category || 'experimental'; const res = a.resolution || 'landscape';
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name || '')) die('Name must be lowercase letters, numbers and dashes, e.g. coffee-launch');
@@ -358,6 +373,7 @@ function cmdNew(a) {
   fs.writeFileSync(html, t);
   const pj = path.join(dest, 'package.json');
   if (fs.existsSync(pj)) fs.writeFileSync(pj, fs.readFileSync(pj, 'utf8').replace(/npx --yes hyperframes@[0-9.]+/g, 'hyperframes'));
+  if (!a.into || !String(a.into).includes('comp')) makeCreativeFolders(dest, a.research);
   fs.writeFileSync(path.join(dest, 'STORYBOARD.md'), `# ${name} - storyboard\n\nIntent:\nFormat: ${res}\n\n| # | Time | Shot / visual | Motion | Copy | Audio |\n|---|---|---|---|---|---|\n`);
   if (/cdn\.jsdelivr|unpkg\.com|cdnjs/.test(t)) log('  ! index.html still references a CDN. Check it before rendering.');
   if (!a.quiet) log(`✓ Created ${rel(dest)}\n  Next: cd "${dest}" && hyperframes check && hyperframes preview`);
@@ -374,6 +390,7 @@ function cmdNew3d(a) {
   fs.writeFileSync(path.join(dest, 'brief/SHOTLIST.md'), `# ${name} - shot list (approve before building)\n| Shot | Length | Layer (2D/2.5D/3D/AI) | World and characters | Camera move | AI method | Est. credits |\n|---|---|---|---|---|---|---|\n| 01 |  |  |  |  |  |  |\n`);
   fs.writeFileSync(path.join(dest, 'ai/LOG.md'), `# ${name} - AI generation log\n| Date | Service | Model | Prompt (short) | Inputs | Credits | Output file | Kept? |\n|---|---|---|---|---|---|---|---|\n`);
   fs.writeFileSync(path.join(dest, 'CREDITS.md'), `# ${name} - credits and licences\n`);
+  makeCreativeFolders(dest, a.research);
   if (a['with-comp']) cmdNew({ _: ['new', 'hyperframes'], into: path.join('projects', '3d-motion', name, 'comp'), resolution: res, category: '3d-motion' });
   log(`✓ Created ${rel(dest)}`);
 }

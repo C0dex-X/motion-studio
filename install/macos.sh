@@ -38,7 +38,8 @@ if [ -z "$MODULES" ]; then
   say "  3d          Blender 5.2 LTS + Blender MCP (free)"
   say "  higgsfield  Higgsfield AI: Blender add-on + MCP (paid plan with credits)"
   say "  artlist     Artlist AI: MCP (paid plan with AI credits, optional)"
-  if [ "$YES" = 1 ]; then MODULES="core"; else read -r -p "Type them separated by commas (e.g. 3d,higgsfield), or press Enter for CORE only: " MODULES; fi
+  say "  research    Research helper: Firecrawl Cloud (free plan, browser sign-in)"
+  if [ "$YES" = 1 ]; then MODULES="core"; else read -r -p "Type them separated by commas (e.g. 3d,higgsfield,research), or press Enter for CORE only: " MODULES; fi
 fi
 MODS="core"; for m in $(echo "$MODULES" | tr ',' ' ' | tr 'A-Z' 'a-z'); do [ "$m" != core ] && MODS="$MODS,$m"; done
 WANT3D=0; [[ ",$MODS," == *",3d,"* ]] && WANT3D=1
@@ -117,8 +118,8 @@ i=1
 say "  $i. Sign in to HyperFrames (free music, SFX, voice):  hyperframes auth login"; i=$((i+1))
 if [ $WANT3D = 1 ]; then say "  $i. Open Blender → Settings → Add-ons → enable 'MCP for Blender'. In the 3D view press N → MCP for Blender → Start MCP Server."; i=$((i+1)); fi
 if [[ ",$MODS," == *",higgsfield,"* ]]; then say "  $i. Download the Higgsfield add-on from https://higgsfield.ai/plugins/blender (keep it zipped), drag it onto Blender and sign in."; i=$((i+1)); fi
-if [[ ",$MODS," == *",higgsfield,"* || ",$MODS," == *",artlist,"* ]] && [ "$AGENT" != none ]; then
-  if [ "$AGENT" != codex ]; then say "  $i. Start Claude Code here (claude), approve the project MCP servers, then type /mcp and Authenticate each AI service."; else say "  $i. Run codex mcp login for each AI service (higgsfield, higgsfield-bridge, artlist)."; fi
+if [[ ",$MODS," == *",higgsfield,"* || ",$MODS," == *",artlist,"* || ",$MODS," == *",research,"* ]] && [ "$AGENT" != none ]; then
+  if [ "$AGENT" != codex ]; then say "  $i. Start Claude Code here (claude), approve the project MCP servers, then type /mcp and Authenticate each AI service."; else say "  $i. Run codex mcp login for each AI service (higgsfield, higgsfield-bridge, artlist, firecrawl)."; fi
   i=$((i+1))
 fi
 say "  $i. Start a new agent session in this folder and say: 'Check the studio is ready.'"

@@ -3,7 +3,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/C0dex-X/motion-studio/main/install/get.sh | bash
 # Downloads the pinned release into ~/Desktop/MOTION-STUDIO and starts the installer. Never overwrites an existing studio.
 set -euo pipefail
-OWNER="C0dex-X"; REPO="motion-studio"; VERSION="v2.0.0"
+OWNER="C0dex-X"; REPO="motion-studio"; VERSION="v2.1.0"
 DEST="$HOME/Desktop/MOTION-STUDIO"
 if [ -e "$DEST" ]; then
   echo "A MOTION-STUDIO folder already exists, so it won't be touched. Installing the new version next to it."

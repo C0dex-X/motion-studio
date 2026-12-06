@@ -10,6 +10,8 @@ Everyone who installs the same release gets the **same studio**: identical engin
 | 3D | worlds, characters, products, simulations, real cameras | Blender 5.2 LTS + Blender MCP |
 | AI | 3D models, scene building, character animation, cinematic video | Higgsfield (recommended) · Artlist (optional) |
 
+**Imagination first:** you describe what's in your head, and the studio pulls it out of you (`vision-catcher`), studies how films create that feeling (`film-eye`), checks it against the real world (`researcher`), sharpens it into 2–3 directions (`idea-sharpener`), shapes the story (`storyteller`), and shows it to you before anything is built (`visualiser`). Then the production team makes it.
+
 **Core principle:** Blender controls the world · the agent orchestrates · Higgsfield helps build the world · AI video gives the cinematic finish · HyperFrames/GSAP/Remotion handle the graphic layer.
 
 📘 **Read the 5-page playbook first:** [docs/MOTION-STUDIO-Playbook-v2.pdf](docs/MOTION-STUDIO-Playbook-v2.pdf)
@@ -23,7 +25,7 @@ irm https://raw.githubusercontent.com/C0dex-X/motion-studio/main/install/get.ps1
 ```bash
 curl -fsSL https://raw.githubusercontent.com/C0dex-X/motion-studio/main/install/get.sh | bash
 ```
-The installer puts the studio in `Desktop/MOTION-STUDIO`. It asks which modules you want (CORE always; `3d`, `higgsfield`, `artlist` optional), shows a plan, installs only what's missing, verifies everything and writes `documentation/SETUP-REPORT.md`. It never deletes anything and is safe to run again.
+The installer puts the studio in `Desktop/MOTION-STUDIO`. It asks which modules you want (CORE always; `3d`, `higgsfield`, `research`, `artlist` optional), shows a plan, installs only what's missing, verifies everything and writes `documentation/SETUP-REPORT.md`. It never deletes anything and is safe to run again.
 
 **Prefer letting your AI agent do it?** Download the release zip, open Claude Code or Codex in the folder and say: *"Read SETUP.md and set up this studio."*
 
@@ -31,8 +33,9 @@ The installer puts the studio in `Desktop/MOTION-STUDIO`. It asks which modules 
 1. Approve the install plan.
 2. `hyperframes auth login`: a free sign-in for music, SFX and voice.
 3. **3D:** in Blender, enable the **MCP for Blender** add-on, then press **N** → **Start MCP Server**.
-4. **Higgsfield:** drag the add-on zip from [higgsfield.ai/plugins/blender](https://higgsfield.ai/plugins/blender) onto Blender (keep it zipped), then sign in.
-5. **AI services:** in Claude Code type `/mcp` → Authenticate (Codex: `codex mcp login <name>`).
+4. **Research:** in Claude Code type `/mcp` → firecrawl → sign in with a free Firecrawl account.
+5. **Higgsfield:** drag the add-on zip from [higgsfield.ai/plugins/blender](https://higgsfield.ai/plugins/blender) onto Blender (keep it zipped), then sign in.
+6. **AI services:** in Claude Code type `/mcp` → Authenticate (Codex: `codex mcp login <name>`).
 
 ## Check you have the identical studio
 ```bash
@@ -44,6 +47,7 @@ The report shows the **studio version and lock hash**. Same hash + all PASS = th
 Open your agent in the folder (`claude` or `codex`) and describe the job:
 - *"Using motion-director, plan a 15-second 9:16 ad for …"*
 - *"Use the cinematic-3d skill. New project: a 20-second shot of …"*
+- *"I've got an idea in my head. Use vision-catcher and help me get it out."*
 
 The agent plans, builds, checks and stops for your approval at every step that matters. **Nothing that costs AI credits happens without your yes.**
 
@@ -53,6 +57,7 @@ The agent plans, builds, checks and stops for your approval at every step that m
 | Claude (with Claude Code) **or** ChatGPT (with Codex) | a plan that includes it |
 | HyperFrames sign-in · Blender · Blender MCP · Poly Haven assets | free |
 | Higgsfield (recommended for AI) | paid plan + credits |
+| Firecrawl Cloud (`research` module) | free plan: about 1,000 pages a month |
 | Artlist (optional) | paid plan + AI credits |
 
 PC: 8 GB RAM is fine for 2D. For 3D, 16 GB+ and a dedicated GPU help. AI runs in the cloud, and heavy renders can run on another PC ([guide](documentation/RENDER-ON-ANOTHER-PC.md)).
@@ -65,7 +70,9 @@ PC: 8 GB RAM is fine for 2D. For 3D, 16 GB+ and a dedicated GPU help. AI runs in
 | `studio.lock.json` | Every pinned version and checksum |
 | `install/` | `windows.ps1`, `macos.sh`, and the one-line bootstraps |
 | `scripts/studio.mjs` | `fetch` · `configure` · `doctor` · `new` · `new3d` |
-| `.claude/skills` · `.agents/skills` | The 10 studio roles |
+| `.claude/skills` · `.agents/skills` | The 16 studio roles (6 creative, 10 production) |
+| `.claude/agents` | Creative helpers that work side by side (researcher, film-eye) |
+| `templates/creative` | Vision, research, sources, client questions, directions, story |
 | `engines/` | Font kit, Remotion engine; pinned libraries and skills are downloaded here |
 | `documentation/` | Workflow, MCP servers, troubleshooting, commands, rendering on another PC |
 
